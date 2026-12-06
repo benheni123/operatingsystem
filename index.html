@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating systems and the GUI</title>
+<style>
+  :root{--blue:#2563eb;--dark:#0f172a;--ok:#16a34a;--bad:#dc2626;--line:#cbd5e1;--bg:#f1f5f9}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.45;background:var(--bg);color:var(--dark)}
+  header{background:var(--dark);color:#fff;padding:22px 16px 18px}
+  header h1{margin:0 0 4px;font-size:1.5rem}
+  header p{margin:0;color:#cbd5e1;font-size:.95rem}
+  main{max-width:680px;margin:0 auto;padding:12px 12px 40px}
+  .card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  h2{margin:0 0 4px;font-size:1.2rem}
+  h2 .n{display:inline-block;background:var(--blue);color:#fff;border-radius:8px;padding:0 9px;margin-right:6px}
+  .task{color:#475569;margin:0 0 12px;font-size:.95rem}
+  .q{border:2px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;background:#fff}
+  .q p{margin:0 0 8px}
+  .q.ok{border-color:var(--ok);background:#f0fdf4}
+  .q.bad{border-color:var(--bad);background:#fef2f2}
+  select,input[type=text],textarea{width:100%;font:inherit;padding:11px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--dark)}
+  textarea{min-height:110px}
+  .defs{background:#eff6ff;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:.95rem}
+  .defs div{margin:3px 0}
+  .bank{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .bank span{background:#e0e7ff;color:#1e3a8a;padding:4px 10px;border-radius:20px;font-size:.92rem}
+  .tf{display:flex;gap:8px}
+  .tf label,.mc label{position:relative;flex:1;display:block}
+  .tf input,.mc input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .tf span,.mc span{display:block;padding:11px;border:2px solid var(--line);border-radius:10px;background:#fff;text-align:center}
+  .mc{display:grid;gap:8px}
+  .mc span{text-align:left}
+  .tf input:checked+span,.mc input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+  .tf input:focus-visible+span,.mc input:focus-visible+span{outline:3px solid #93c5fd}
+  .row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer}
+  .check{background:var(--blue);color:#fff;font-weight:600}
+  .reset{background:#e2e8f0;color:var(--dark)}
+  .score{font-weight:700;margin-left:auto}
+  .final{text-align:center}
+  .final .total{font-size:1.6rem;font-weight:700;margin:6px 0}
+  .save{background:var(--ok);color:#fff;font-weight:700;width:100%;padding:14px;margin-top:8px}
+  .share{background:#0ea5e9;color:#fff;font-weight:700;width:100%;padding:14px;margin-top:8px;display:none}
+  .who{display:grid;gap:8px}
+  .who label{font-weight:600;font-size:.95rem}
+  #msg{margin-top:10px;font-size:.95rem;min-height:1.3em}
+  .hint{font-size:.85rem;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+  <h1>11 &middot; Operating systems and the GUI</h1>
+  <p>IT English worksheet &middot; A2&ndash;B1</p>
+</header>
+<main>
+
+<div class="card who">
+  <div><label for="stName">Your name</label><input type="text" id="stName" placeholder="e.g. Kiss Peter" autocomplete="off"></div>
+  <div><label for="stClass">Class</label><input type="text" id="stClass" placeholder="e.g. 11.B" autocomplete="off"></div>
+  <p class="hint" style="margin:0">Do the tasks, press <b>Check</b> after each one. At the end press <b>Save my answers</b> &ndash; you get an HTML file with your answers inside.</p>
+</div>
+
+<!-- 1 -->
+<section class="card" data-ex="1">
+  <h2><span class="n">1</span>Match the terms</h2>
+  <p class="task">Choose the correct definition (A&ndash;F) for each term.</p>
+  <div class="defs">
+    <div><b>A</b> a set of programs that control the hardware</div>
+    <div><b>B</b> the arrow on the screen that you move with the mouse</div>
+    <div><b>C</b> the background screen that shows icons, files and folders</div>
+    <div><b>D</b> an interface with windows, icons, menus and a pointer</div>
+    <div><b>E</b> running several programs at the same time</div>
+    <div><b>F</b> programs for specific jobs, e.g. writing or drawing</div>
+  </div>
+  <div class="q" data-q="m1"><p>1. multitasking</p><select><option value="">Choose&hellip;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+  <div class="q" data-q="m2"><p>2. desktop</p><select><option value="">Choose&hellip;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+  <div class="q" data-q="m3"><p>3. pointer</p><select><option value="">Choose&hellip;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+  <div class="q" data-q="m4"><p>4. GUI</p><select><option value="">Choose&hellip;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+  <div class="q" data-q="m5"><p>5. operating system</p><select><option value="">Choose&hellip;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+  <div class="q" data-q="m6"><p>6. application software</p><select><option value="">Choose&hellip;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+  <div class="row"><button class="check">Check</button><button class="reset">Reset</button><span class="score"></span></div>
+</section>
+
+<!-- 2 -->
+<section class="card" data-ex="2">
+  <h2><span class="n">2</span>True or False?</h2>
+  <p class="task">Read the sentences and decide.</p>
+  <div class="q" data-q="t1"><p>1. System software controls the basic functions of a computer.</p><div class="tf"><label><input type="radio" name="t1" value="T"><span>True</span></label><label><input type="radio" name="t1" value="F"><span>False</span></label></div></div>
+  <div class="q" data-q="t2"><p>2. A word processor is system software.</p><div class="tf"><label><input type="radio" name="t2" value="T"><span>True</span></label><label><input type="radio" name="t2" value="F"><span>False</span></label></div></div>
+  <div class="q" data-q="t3"><p>3. Mac OS was created by Microsoft.</p><div class="tf"><label><input type="radio" name="t3" value="T"><span>True</span></label><label><input type="radio" name="t3" value="F"><span>False</span></label></div></div>
+  <div class="q" data-q="t4"><p>4. Unix supports many users at the same time.</p><div class="tf"><label><input type="radio" name="t4" value="T"><span>True</span></label><label><input type="radio" name="t4" value="F"><span>False</span></label></div></div>
+  <div class="q" data-q="t5"><p>5. Nobody can copy or change the source code of Linux.</p><div class="tf"><label><input type="radio" name="t5" value="T"><span>True</span></label><label><input type="radio" name="t5" value="F"><span>False</span></label></div></div>
+  <div class="q" data-q="t6"><p>6. WIMP means Windows, Icons, Menus and Pointer.</p><div class="tf"><label><input type="radio" name="t6" value="T"><span>True</span></label><label><input type="radio" name="t6" value="F"><span>False</span></label></div></div>
+  <div class="row"><button class="check">Check</button><button class="reset">Reset</button><span class="score"></span></div>
+</section>
+
+<!-- 3 -->
+<section class="card" data-ex="3">
+  <h2><span class="n">3</span>Choose the correct answer</h2>
+  <p class="task">Tap one answer for each question.</p>
+  <div class="q" data-q="c1"><p>1. Which of these is NOT a typical function of an operating system?</p><div class="mc">
+    <label><input type="radio" name="c1" value="a"><span>a) handling input and output</span></label>
+    <label><input type="radio" name="c1" value="b"><span>b) running programs</span></label>
+    <label><input type="radio" name="c1" value="c"><span>c) organizing files on disks</span></label>
+    <label><input type="radio" name="c1" value="d"><span>d) writing letters</span></label></div></div>
+  <div class="q" data-q="c2"><p>2. What is a drop-down menu?</p><div class="mc">
+    <label><input type="radio" name="c2" value="a"><span>a) a list of icons on the desktop</span></label>
+    <label><input type="radio" name="c2" value="b"><span>b) a list of options below a menu bar when you click an item</span></label>
+    <label><input type="radio" name="c2" value="c"><span>c) a small program that restores disks</span></label></div></div>
+  <div class="q" data-q="c3"><p>3. What happens when you double-click a folder icon?</p><div class="mc">
+    <label><input type="radio" name="c3" value="a"><span>a) the computer turns off</span></label>
+    <label><input type="radio" name="c3" value="b"><span>b) the folder is deleted</span></label>
+    <label><input type="radio" name="c3" value="c"><span>c) a window opens and shows what is inside</span></label></div></div>
+  <div class="q" data-q="c4"><p>4. What is true about Linux?</p><div class="mc">
+    <label><input type="radio" name="c4" value="a"><span>a) it was created by Apple</span></label>
+    <label><input type="radio" name="c4" value="b"><span>b) anyone can copy, change and share its source code</span></label>
+    <label><input type="radio" name="c4" value="c"><span>c) it is used only in big companies</span></label></div></div>
+  <div class="row"><button class="check">Check</button><button class="reset">Reset</button><span class="score"></span></div>
+</section>
+
+<!-- 4 -->
+<section class="card" data-ex="4">
+  <h2><span class="n">4</span>Fill in the gaps</h2>
+  <p class="task">Use the words from the box. Type the answer.</p>
+  <div class="bank"><span>operating system</span><span>multitasking</span><span>icons</span><span>desktop</span><span>pointer</span><span>window</span></div>
+  <div class="q" data-q="g1"><p>1. The ______ is the background screen that shows icons, files and folders.</p><input type="text" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+  <div class="q" data-q="g2"><p>2. ______ means you can run several programs at the same time.</p><input type="text" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+  <div class="q" data-q="g3"><p>3. You move the ______ on the screen with the mouse.</p><input type="text" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+  <div class="q" data-q="g4"><p>4. Small pictures for programs or documents are called ______.</p><input type="text" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+  <div class="q" data-q="g5"><p>5. When you run a program, your PC opens a ______.</p><input type="text" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+  <div class="q" data-q="g6"><p>6. The ______ controls the hardware of the computer.</p><input type="text" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+  <div class="row"><button class="check">Check</button><button class="reset">Reset</button><span class="score"></span></div>
+</section>
+
+<!-- 5 -->
+<section class="card" data-ex="5">
+  <h2><span class="n">5</span>System utilities</h2>
+  <p class="task">What does each utility do?</p>
+  <div class="q" data-q="u1"><p>1. a crashed disk rescuer</p><select><option value="">Choose&hellip;</option><option value="a">restores disks and corrupted files</option><option value="b">makes a PC easier to use for disabled people</option><option value="c">makes data take less space on a disk</option><option value="d">plays DVDs, music and the radio</option></select></div>
+  <div class="q" data-q="u2"><p>2. an accessibility program</p><select><option value="">Choose&hellip;</option><option value="a">restores disks and corrupted files</option><option value="b">makes a PC easier to use for disabled people</option><option value="c">makes data take less space on a disk</option><option value="d">plays DVDs, music and the radio</option></select></div>
+  <div class="q" data-q="u3"><p>3. a compression utility</p><select><option value="">Choose&hellip;</option><option value="a">restores disks and corrupted files</option><option value="b">makes a PC easier to use for disabled people</option><option value="c">makes data take less space on a disk</option><option value="d">plays DVDs, music and the radio</option></select></div>
+  <div class="q" data-q="u4"><p>4. a media player</p><select><option value="">Choose&hellip;</option><option value="a">restores disks and corrupted files</option><option value="b">makes a PC easier to use for disabled people</option><option value="c">makes data take less space on a disk</option><option value="d">plays DVDs, music and the radio</option></select></div>
+  <div class="row"><button class="check">Check</button><button class="reset">Reset</button><span class="score"></span></div>
+</section>
+
+<!-- 6 -->
+<section class="card" data-ex="6" data-free="1">
+  <h2><span class="n">6</span>Your turn</h2>
+  <p class="task">Write 2&ndash;3 sentences. Which operating system do you use on your computer and on your phone? Why do you like it?</p>
+  <textarea id="free1" placeholder="I use ... on my phone because ..."></textarea>
+  <p class="hint">This task is not checked by the computer. Your teacher will read it.</p>
+</section>
+
+<section class="card final">
+  <h2>Finished?</h2>
+  <div class="total" id="total">Total: &ndash; / 26</div>
+  <p class="hint" id="savedInfo"></p>
+  <button class="save" id="saveBtn">&#128190; Save my answers</button>
+  <button class="share" id="shareBtn">&#128228; Share / send to teacher</button>
+  <div id="msg"></div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var KEY = {
+    m1:'E', m2:'C', m3:'B', m4:'D', m5:'A', m6:'F',
+    t1:'T', t2:'F', t3:'F', t4:'T', t5:'F', t6:'T',
+    c1:'d', c2:'b', c3:'c', c4:'b',
+    g1:['desktop'], g2:['multitasking'], g3:['pointer'], g4:['icons','icon'],
+    g5:['window'], g6:['operating system','os'],
+    u1:'a', u2:'b', u3:'c', u4:'d'
+  };
+  var MAX = 26;
+
+  function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,' ').trim(); }
+
+  function getVal(q){
+    var sel = q.querySelector('select');
+    if(sel) return sel.value;
+    var rad = q.querySelector('input[type=radio]:checked');
+    if(rad) return rad.value;
+    var txt = q.querySelector('input[type=text]');
+    if(txt) return norm(txt.value);
+    return '';
+  }
+
+  function isRight(id, v){
+    var k = KEY[id];
+    if(Array.isArray(k)) return k.indexOf(v) !== -1;
+    return v === k;
+  }
+
+  function updateTotal(){
+    var sum = 0, any = false;
+    document.querySelectorAll('section[data-ex]').forEach(function(sec){
+      if(sec.dataset.score !== undefined && sec.dataset.score !== ''){ sum += parseInt(sec.dataset.score,10); any = true; }
+    });
+    document.getElementById('total').textContent = 'Total: ' + (any ? sum : '\u2013') + ' / ' + MAX;
+  }
+
+  function checkSection(sec){
+    var qs = sec.querySelectorAll('.q'), n = 0;
+    qs.forEach(function(q){
+      var id = q.dataset.q, v = getVal(q);
+      var ok = v !== '' && isRight(id, v);
+      q.classList.remove('ok','bad');
+      q.classList.add(ok ? 'ok' : 'bad');
+      if(ok) n++;
+    });
+    sec.dataset.score = n;
+    sec.querySelector('.score').textContent = n + ' / ' + qs.length;
+    updateTotal();
+  }
+
+  function resetSection(sec){
+    sec.querySelectorAll('.q').forEach(function(q){
+      q.classList.remove('ok','bad');
+      var s = q.querySelector('select'); if(s) s.selectedIndex = 0;
+      q.querySelectorAll('input[type=radio]').forEach(function(r){ r.checked = false; });
+      var t = q.querySelector('input[type=text]'); if(t) t.value = '';
+    });
+    sec.removeAttribute('data-score');
+    sec.querySelector('.score').textContent = '';
+    updateTotal();
+  }
+
+  document.querySelectorAll('section[data-ex]').forEach(function(sec){
+    var c = sec.querySelector('.check'), r = sec.querySelector('.reset');
+    if(c) c.addEventListener('click', function(){ checkSection(sec); });
+    if(r) r.addEventListener('click', function(){ resetSection(sec); });
+  });
+
+  /* write the live state into HTML attributes so it survives in the saved file */
+  function syncState(){
+    document.querySelectorAll('input[type=text]').forEach(function(i){ i.setAttribute('value', i.value); });
+    document.querySelectorAll('textarea').forEach(function(t){ t.textContent = t.value; });
+    document.querySelectorAll('input[type=radio]').forEach(function(r){
+      if(r.checked) r.setAttribute('checked',''); else r.removeAttribute('checked');
+    });
+    document.querySelectorAll('select option').forEach(function(o){
+      if(o.selected) o.setAttribute('selected',''); else o.removeAttribute('selected');
+    });
+  }
+
+  function cleanName(){
+    var n = document.getElementById('stName').value.trim();
+    return n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+  }
+
+  function buildHtml(){
+    syncState();
+    var d = new Date();
+    document.getElementById('savedInfo').textContent =
+      'Saved: ' + d.toLocaleDateString() + ' ' + d.toLocaleTimeString();
+    var clone = document.documentElement.cloneNode(true);
+    clone.setAttribute('data-saved','1');
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+
+  function makeFile(){
+    var name = cleanName();
+    if(!name){
+      var m = document.getElementById('msg');
+      m.style.color = '#dc2626';
+      m.textContent = 'Please write your name at the top first.';
+      document.getElementById('stName').focus();
+      window.scrollTo({top:0,behavior:'smooth'});
+      return null;
+    }
+    return { name:'OS_GUI_' + name + '.html', html: buildHtml() };
+  }
+
+  document.getElementById('saveBtn').addEventListener('click', function(){
+    var f = makeFile(); if(!f) return;
+    var blob = new Blob([f.html], {type:'text/html'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = f.name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+    var m = document.getElementById('msg');
+    m.style.color = '#16a34a';
+    m.textContent = 'Saved as ' + f.name + ' (check your Downloads folder).';
+  });
+
+  var shareBtn = document.getElementById('shareBtn');
+  try{
+    var test = new File(['x'], 't.html', {type:'text/html'});
+    if(navigator.canShare && navigator.canShare({files:[test]})) shareBtn.style.display = 'block';
+  }catch(e){}
+  shareBtn.addEventListener('click', function(){
+    var f = makeFile(); if(!f) return;
+    var file = new File([f.html], f.name, {type:'text/html'});
+    navigator.share({files:[file], title:'Operating systems and the GUI'}).catch(function(){});
+  });
+
+  updateTotal();
+})();
+</script>
+</body>
+</html>
